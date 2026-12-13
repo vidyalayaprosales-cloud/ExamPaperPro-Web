@@ -536,7 +536,7 @@ def paper_word(pid):
                     labels.append(it["label"])
             marks = sorted({it["marks"] for it in items})
             mtxt = ("Each question: %s mark%s" % (marks[0], "s" if marks[0] > 1 else "")
-                    if len(marks) == 1 else "Marks: " + " / ".join(str(m) for m in marks))
+                    if len(marks) == 1 else "Marks: %s" % sum(it["marks"] for it in items))
             para("%s  |  %s" % (" / ".join(labels), mtxt), base - 2.5, italic=True, after=3)
             for it in items:
                 # har line alag paragraph (option/upvakya bhi): Word mein do line ka gap sirf wahin badalta hai

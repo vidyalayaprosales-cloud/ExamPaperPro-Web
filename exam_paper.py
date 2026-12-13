@@ -893,7 +893,7 @@ body{font:12.5pt/1.45 "Noto Serif Devanagari","Mangal","Nirmala UI","Times New R
     <div class="title">SECTION {{ sec }}</div>
     <div class="meta2">
       <span>{{ items|map(attribute='label')|unique|join(' / ') }}</span>
-      {% set _m = items|map(attribute='marks')|unique|list %}<span>{% if _m|length == 1 %}Each question: {{ _m[0] }} mark{{ 's' if _m[0] > 1 else '' }}{% else %}Marks: {{ _m|join(' / ') }}{% endif %}</span>
+      {% set _m = items|map(attribute='marks')|unique|list %}<span>{% if _m|length == 1 %}Each question: {{ _m[0] }} mark{{ 's' if _m[0] > 1 else '' }}{% else %}Marks: {{ items|map(attribute='marks')|sum }}{% endif %}</span>
     </div>
     {% for it in items %}
     <div class="q">
