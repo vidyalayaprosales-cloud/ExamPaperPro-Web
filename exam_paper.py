@@ -535,7 +535,7 @@ def _norm_type(t, marks):
 def _flatten(result):
     rows = []
     for sec in result.get("sections") or []:
-        name = str(sec.get("name") or "A")[:10]
+        name = str(sec.get("name") or "A")[:40]
         for q in sec.get("questions") or []:
             text = str(q.get("text") or "").strip()
             if not text:
