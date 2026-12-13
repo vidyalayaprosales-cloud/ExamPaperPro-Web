@@ -10,3 +10,6 @@ build/
 *.pyc
 .ep_state
 secret.key
+exam_paper.db
+exam_users.db
+*.bak_*
