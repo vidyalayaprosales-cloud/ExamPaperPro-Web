@@ -1,0 +1,12 @@
+exampaper.env
+*.env
+*.db
+__pycache__/
+backups/
+Output/
+dist/
+build/
+*.exe
+*.pyc
+.ep_state
+secret.key
