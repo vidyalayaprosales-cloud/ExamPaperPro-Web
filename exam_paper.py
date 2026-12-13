@@ -64,12 +64,12 @@ USE_REAL_AI = os.environ.get("EXAMPAPER_USE_REAL_AI", "0") == "1"
 ALLOW_MOCK = os.environ.get("EXAMPAPER_ALLOW_MOCK", "0") == "1"
 
 # School defaults (Mahadev Pd. Singh Jr. High School, Gorakhpur)
-DEFAULT_SCHOOL_NAME = os.environ.get("EXAMPAPER_SCHOOL_NAME", "MAHADEV Pd. SINGH Jr. HIGH SCHOOL")
+DEFAULT_SCHOOL_NAME = os.environ.get("EXAMPAPER_SCHOOL_NAME", "YOUR SCHOOL NAME")
 DEFAULT_SCHOOL_LOGO = os.environ.get("EXAMPAPER_SCHOOL_LOGO", "/static/papers/school_logo.png")
 DEFAULT_SCHOOL_CODE = os.environ.get("EXAMPAPER_SCHOOL_CODE", "")
 DEFAULT_ACADEMIC_YEAR = os.environ.get("EXAMPAPER_ACADEMIC_YEAR", "2026-27")
-DEFAULT_SCHOOL_ADDRESS = os.environ.get("EXAMPAPER_SCHOOL_ADDRESS", "GORAKHPUR, UTTAR PRADESH")
-DEFAULT_SCHOOL_MOTTO = os.environ.get("EXAMPAPER_SCHOOL_MOTTO", "असतो मां सद्गमय, तमसो मां ज्योतिर्गमय")
+DEFAULT_SCHOOL_ADDRESS = os.environ.get("EXAMPAPER_SCHOOL_ADDRESS", "")
+DEFAULT_SCHOOL_MOTTO = os.environ.get("EXAMPAPER_SCHOOL_MOTTO", "")
 
 
 def _ai_check():
@@ -1254,7 +1254,7 @@ def _used_in_other_drafts(con, pid, cls, subject):
 def generate():
     con = db()
     if request.method == "GET":
-        pre = {"school": school_info()["name"], "exam": "", "cls": "", "subject": "", "duration": 180}
+        pre = {"school": school_info()["name"], "exam": "", "cls": "", "subject": "", "duration": 90}
         rows, from_scan = [], False
         sid = _int(request.args.get("scan"))
         if sid:
@@ -1295,7 +1295,7 @@ def generate():
                          school_logo,school_code,academic_year,created_at)
                          VALUES(?,?,?,?,?,?,?,?,?,?)""",
                       ((school_info()["name"] if _locked_school() else (f.get("school_name") or school_info()["name"])).strip(), cls, subject,
-                       (f.get("exam_name") or "").strip() or "Exam", _int(f.get("duration"), 180),
+                       (f.get("exam_name") or "").strip() or "Exam", _int(f.get("duration"), 90),
                        "draft", school_info()["logo"], school_info()["code"], school_info()["year"], _now())).lastrowid
     other_draft_qids = _used_in_other_drafts(con, pid, cls, subject)
     used, order, warns = set(), 0, []

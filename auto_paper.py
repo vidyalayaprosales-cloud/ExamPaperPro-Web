@@ -114,7 +114,7 @@ Asli ke liye <code>run_phone.bat</code> se chalayein.</div>{% endif %}
 </select>
 <div class="row">
 <div><label>Exam ka naam</label><input name="exam_name" placeholder="Unit Test / Half Yearly"></div>
-<div><label>Time (minute)</label><input name="duration" type="number" value="180"></div>
+<div><label>Time (minute)</label><input name="duration" type="number" value="90"></div>
 </div>
 <div class="row">
 <div><label>Class (khali chhodein to AI padh lega)</label><input name="class_level" type="number" min="1" max="{{ maxc }}"></div>
@@ -187,7 +187,7 @@ def auto():
     pid = con.execute("""INSERT INTO papers(school_name,class_level,subject,exam_name,duration_minutes,status,
                          school_logo,school_code,academic_year,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)""",
                       (ep.school_info()["name"], cls, subject,
-                       (f.get("exam_name") or "").strip() or "Exam", ep._int(f.get("duration"), 180),
+                       (f.get("exam_name") or "").strip() or "Exam", ep._int(f.get("duration"), 90),
                        "draft", ep.school_info()["logo"], ep.school_info()["code"],
                        ep.school_info()["year"], ep._now())).lastrowid
     groups = {}
