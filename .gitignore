@@ -13,3 +13,7 @@ secret.key
 exam_paper.db
 exam_users.db
 *.bak_*
+patch_*.py
+check_*.py
+make_demo_db_safe.py
+verify_demo_login.py
